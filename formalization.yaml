@@ -1,0 +1,149 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Extremal gaps in cyclotomic polynomials (arXiv:2611.22795)"
+  description: >-
+    A Lean 4 / Mathlib formalization of all numbered results of Qi-Yang Zheng, "The totient
+    bound and extremal gaps in cyclotomic polynomials" (arXiv:2611.22795). A gap of an integer
+    polynomial is a pair of consecutive exponents in its support. For a prime p not dividing m,
+    every gap of the cyclotomic polynomial Φ_{mp} has length at most φ(m) (Proposition 2.1). For
+    odd squarefree m > 1 the maximum gap g(Φ_{mp}) is < φ(m) when p < m, and equals φ(m) when
+    p > m, in which case the maximal gaps are exactly (jm − φ(m), jm) and (D − jm, D − jm + φ(m)),
+    1 ≤ j ≤ ⌊p/m⌋, D = deg Φ_{mp}, with endpoint coefficients ∓1, and there are 2⌊p/m⌋ of them
+    (Theorem 1.1); this proves the conjectures of Ambrosino–Hong–Lee and of Zhang on the maximum
+    gap. The formalization also covers odd non-squarefree m via rad(m) (Corollary 1.2), even m
+    (Theorem 4.1), the description of runs of zeros in the periodic blocks of Φ_{mp}
+    (equation (5.1), Propositions 5.1 and 5.2), Lemma 2.2, and the paper's worked examples.
+  authors:
+    - "WSGMReallyAi"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "WSGMReallyAi"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11C08", "11R18"]
+
+sources:
+  - title: "The totient bound and extremal gaps in cyclotomic polynomials"
+    authors:
+      - "Qi-Yang Zheng"
+    type: paper
+    id: "arXiv:2611.22795v1"
+    location: "https://arxiv.org/abs/2611.22795"
+    relationship: formalizes
+    note: >-
+      All numbered results (Proposition 2.1, Lemma 2.2, Theorem 1.1, Corollary 1.2, Theorem 4.1,
+      equation (5.1), Propositions 5.1 and 5.2, Examples 3.1 and 4.2) and the unnumbered example
+      after Theorem 1.1 are formalized. The proofs follow the paper, with local rewrites listed
+      in fidelity.divergences. The formalizer has contacted the author by email (December 2026);
+      any response is not reflected in this snapshot.
+    license: "unknown"
+    author_endorsement: other
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalized: every numbered statement of arXiv:2611.22795v1 and the unnumbered example after
+    Theorem 1.1, with the conjectures of Ambrosino–Hong–Lee and of Zhang as corollaries.
+    Not formalized: two unnumbered remarks (the end of §4 on even squarefree m, and one
+    sentence on m = 2 at the end of §5). The definitions of gap, maximum gap g(F) and number of
+    maximal gaps N(F) were written for this project following the paper; the paper has no Lean
+    code.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        The definitions, statements, Lean proofs, README and this metadata were written by the
+        AI agent in Claude Code cloud sessions (Lean toolchain, Mathlib, lake build,
+        #print axioms; a Python script for numerical sanity checks of the statements). The human
+        maintainer chose the paper, ran the agent, and decided what to publish.
+      cost:
+        wall_time: "not tracked (several sessions)"
+        spend_usd: "subscription-based"
+        hardware: "cloud container"
+      prompting_notes: "Natural-language instructions in Chinese; prompts were not archived."
+  spend_usd: "subscription-based"
+  notes: >-
+    The formalization was produced by an AI agent. The human maintainer did not write or review
+    the Lean code line by line. See review.notes for the checks that were performed. The
+    numerical checks (gap structure of Φ_{mp} for 5998 pairs (m, p)) live in the original
+    development repository and are sanity checks only, not part of the proof.
+
+fidelity:
+  divergences: >-
+    (1) Lemma 2.2 is stated as "P_i(η)·P_i(η⁻¹) is not an integer" instead of "|P_i(η)|² is not
+    rational", avoiding complex conjugation. The two are equivalent (η⁻¹ is the conjugate of η,
+    and a rational algebraic integer is an integer), but that equivalence is not formalized.
+    (2) The Ambrosino–Hong–Lee conjecture is proved in a slightly more
+    general form: m ≥ 1 odd squarefree and any prime p ∤ m, without requiring p to be the
+    largest prime factor or odd. (3) maxGap F is defined as the supremum of gap lengths, which
+    is 0 when F has no gap. (4) Section 5 works with residues of polynomials modulo x^m − 1
+    (cyc, blk) rather than with elements of the quotient ring. No error in the paper's
+    statements was found.
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "a separate Claude instance (AI)"
+  notes: >-
+    On 2026-12-01, in a separate session (no record of it is kept in this repository; reported
+    by the maintainer), a separate Claude instance read the definitions and theorem statements,
+    rebuilt the project and ran #print axioms. That check predates the addition of
+    Examples 3.1 and 4.2. No human has reviewed the Lean code line by line. lake comparator
+    (Lean kernel, nanoda, con-ron) accepts Solution against Challenge.
+
+alignment:
+  namespace: "CyclotomicExtremalGaps"
+  statements:
+    - source: "Proposition 2.1"
+      lean: "CyclotomicExtremalGaps.gap_le_totient"
+      module: "Challenge"
+      status: proved
+      note: "For m ≥ 1 and prime p ∤ m."
+    - source: "Lemma 2.2"
+      lean: "CyclotomicExtremalGaps.psum_prod_ne"
+      module: "Challenge"
+      status: adapted
+      note: "Stated as P_i(η)P_i(η⁻¹) ∉ ℤ; see fidelity.divergences (1)."
+    - source: "Theorem 1.1"
+      lean: "CyclotomicExtremalGaps.theorem_1_1_i, CyclotomicExtremalGaps.theorem_1_1_ii, CyclotomicExtremalGaps.isGap_totient_iff, CyclotomicExtremalGaps.coeff_endpoints, CyclotomicExtremalGaps.ncard_maxGaps"
+      module: "Challenge"
+      status: proved
+      note: "(i), (ii), positions, endpoint coefficients and number of maximal gaps."
+    - source: "Conjecture 1.1 (Ambrosino–Hong–Lee) and Conjecture 1.2 (Zhang)"
+      lean: "CyclotomicExtremalGaps.ambrosino_hong_lee, CyclotomicExtremalGaps.zhang"
+      module: "Challenge"
+      status: proved
+      note: "Corollaries of Theorem 1.1; see fidelity.divergences (2)."
+    - source: "Corollary 1.2"
+      lean: "CyclotomicExtremalGaps.cor_1_2, CyclotomicExtremalGaps.cor_1_2_iff, CyclotomicExtremalGaps.cor_1_2_coeff, CyclotomicExtremalGaps.cor_1_2_ncard"
+      module: "Challenge"
+      status: proved
+      note: "m > 1 odd, not necessarily squarefree; s = rad m."
+    - source: "Theorem 4.1"
+      lean: "CyclotomicExtremalGaps.theorem_4_1, CyclotomicExtremalGaps.theorem_4_1_iff, CyclotomicExtremalGaps.theorem_4_1_coeff, CyclotomicExtremalGaps.theorem_4_1_ncard, CyclotomicExtremalGaps.theorem_4_1_r_one"
+      module: "Challenge"
+      status: proved
+      note: "m even; separate statements for r > 1 and r = 1 (m a power of 2)."
+    - source: "Equation (5.1), Propositions 5.1 and 5.2"
+      lean: "CyclotomicExtremalGaps.coeff_eq_blk, CyclotomicExtremalGaps.prop_5_1, CyclotomicExtremalGaps.prop_5_2"
+      module: "Challenge"
+      status: proved
+      note: "Blocks G_i = U(x)P_i(x^p) modulo x^m − 1; see fidelity.divergences (4)."
+    - source: "Example 3.1, Example 4.2, example after Theorem 1.1"
+      lean: "CyclotomicExtremalGaps.example_3_1, CyclotomicExtremalGaps.example_4_2_m30, CyclotomicExtremalGaps.example_4_2_m60, CyclotomicExtremalGaps.example_4_2_m30_p13, CyclotomicExtremalGaps.example_after_theorem_1_1"
+      module: "Challenge"
+      status: proved
+      note: "Φ_195 is computed explicitly and checked by ring; gap facts by decide +kernel (no native_decide)."
+
+acknowledgements: >-
+  Mathlib (in particular its cyclotomic polynomial library); the Palomar template (scripts/).

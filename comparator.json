@@ -1,0 +1,39 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "CyclotomicExtremalGaps.gap_le_totient",
+    "CyclotomicExtremalGaps.psum_prod_ne",
+    "CyclotomicExtremalGaps.theorem_1_1_i",
+    "CyclotomicExtremalGaps.theorem_1_1_ii",
+    "CyclotomicExtremalGaps.isGap_totient_iff",
+    "CyclotomicExtremalGaps.coeff_endpoints",
+    "CyclotomicExtremalGaps.ncard_maxGaps",
+    "CyclotomicExtremalGaps.ambrosino_hong_lee",
+    "CyclotomicExtremalGaps.zhang",
+    "CyclotomicExtremalGaps.cor_1_2",
+    "CyclotomicExtremalGaps.cor_1_2_iff",
+    "CyclotomicExtremalGaps.cor_1_2_coeff",
+    "CyclotomicExtremalGaps.cor_1_2_ncard",
+    "CyclotomicExtremalGaps.theorem_4_1",
+    "CyclotomicExtremalGaps.theorem_4_1_iff",
+    "CyclotomicExtremalGaps.theorem_4_1_coeff",
+    "CyclotomicExtremalGaps.theorem_4_1_ncard",
+    "CyclotomicExtremalGaps.theorem_4_1_r_one",
+    "CyclotomicExtremalGaps.coeff_eq_blk",
+    "CyclotomicExtremalGaps.prop_5_1",
+    "CyclotomicExtremalGaps.prop_5_2",
+    "CyclotomicExtremalGaps.example_3_1",
+    "CyclotomicExtremalGaps.example_4_2_m30",
+    "CyclotomicExtremalGaps.example_4_2_m60",
+    "CyclotomicExtremalGaps.example_4_2_m30_p13",
+    "CyclotomicExtremalGaps.example_after_theorem_1_1"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
