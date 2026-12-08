@@ -38,8 +38,8 @@ sources:
       equation (5.1), Propositions 5.1 and 5.2, Examples 3.1 and 4.2) and the unnumbered example
       after Theorem 1.1 are formalized. The proofs follow the paper, with local rewrites listed
       in fidelity.divergences. The formalizer contacted the author by email (December 2026), and
-      the author replied positively. This is not a claim that the author has reviewed or
-      endorsed the Lean code.
+      the author replied. This is not a claim that the author has reviewed or endorsed the Lean
+      code.
     license: "unknown"
     author_endorsement: other
 
