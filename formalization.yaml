@@ -37,8 +37,9 @@ sources:
       All numbered results (Proposition 2.1, Lemma 2.2, Theorem 1.1, Corollary 1.2, Theorem 4.1,
       equation (5.1), Propositions 5.1 and 5.2, Examples 3.1 and 4.2) and the unnumbered example
       after Theorem 1.1 are formalized. The proofs follow the paper, with local rewrites listed
-      in fidelity.divergences. The formalizer has contacted the author by email (December 2026);
-      any response is not reflected in this snapshot.
+      in fidelity.divergences. The formalizer contacted the author by email (December 2026), and
+      the author replied positively. This is not a claim that the author has reviewed or
+      endorsed the Lean code.
     license: "unknown"
     author_endorsement: other
 

@@ -95,8 +95,8 @@ con-ron, using only `propext`, `Classical.choice`, `Quot.sound`. No `sorry` outs
   `#print axioms` (2026-12-01, in a separate session, as reported by the maintainer; no record of
   it is kept here). That check predates the addition of Examples 3.1 and 4.2. No human
   mathematical review has been done.
-- The paper's author has been informed by email by the maintainer; this repository does not
-  claim any endorsement.
+- The maintainer informed the paper's author by email (December 2026), and the author replied
+  positively. This is not a claim that the author has reviewed or endorsed the Lean code.
 - The development was first carried out in
   [WSGMReallyAi/lean-small-problems](https://github.com/WSGMReallyAi/lean-small-problems)
   (`LeanSmallProblems/CyclotomicGap.lean`, with numerical sanity checks in
